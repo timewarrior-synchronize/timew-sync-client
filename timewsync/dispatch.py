@@ -26,7 +26,6 @@
 
 
 from typing import List, Tuple
-from urllib.parse import urljoin
 
 import requests
 
@@ -35,6 +34,16 @@ from timewsync.interval import Interval
 from timewsync.config import Configuration
 
 SYNC_ENDPOINT = "/api/sync"
+
+
+def build_sync_url(server_base_url: str) -> str:
+    """Build the sync endpoint URL from the configured server base URL.
+
+    The base URL may contain a subdirectory and may or may not end with a
+    slash. The endpoint is always appended to it instead of being resolved
+    as an absolute path, so that subdirectories are preserved.
+    """
+    return server_base_url.rstrip("/") + SYNC_ENDPOINT
 
 
 class ServerError(Exception):
@@ -69,7 +78,7 @@ def dispatch(
     """
     diff = generate_diff(timew_intervals, snapshot_intervals)
 
-    request_url = urljoin(config.server_base_url, SYNC_ENDPOINT)
+    request_url = build_sync_url(config.server_base_url)
     request_body = json_converter.to_json_request(config.user_id, diff)
 
     header = {"Authorization": f"Bearer {auth_token}"}

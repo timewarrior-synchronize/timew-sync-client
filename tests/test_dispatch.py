@@ -25,8 +25,24 @@
 ###############################################################################
 
 
-from timewsync.dispatch import generate_diff
+from timewsync.dispatch import build_sync_url, generate_diff
 from timewsync.interval import Interval
+
+
+class TestBuildSyncUrl:
+    def test_base_url_without_subdirectory(self):
+        """Test a base URL without a trailing slash or subdirectory."""
+        assert build_sync_url("https://example.com") == "https://example.com/api/sync"
+        assert build_sync_url("https://example.com/") == "https://example.com/api/sync"
+
+    def test_base_url_with_subdirectory(self):
+        """Test a base URL containing a subdirectory, with and without a trailing slash."""
+        assert build_sync_url("https://example.com/some_sub_dir") == "https://example.com/some_sub_dir/api/sync"
+        assert build_sync_url("https://example.com/some_sub_dir/") == "https://example.com/some_sub_dir/api/sync"
+
+    def test_base_url_with_port(self):
+        """Test a base URL containing a port."""
+        assert build_sync_url("http://timew.sync.domain:8080") == "http://timew.sync.domain:8080/api/sync"
 
 
 class TestGenerateDiff:
