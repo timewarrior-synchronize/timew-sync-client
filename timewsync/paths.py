@@ -40,7 +40,6 @@ Reference file from timewarrior:
 https://github.com/GothenburgBitFactory/timewarrior/blob/develop/src/paths.cpp
 """
 
-
 import os
 import sys
 
