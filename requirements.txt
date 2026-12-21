@@ -1,4 +1,4 @@
 colorama~=0.4.6
-jwcrypto~=1.6.3
+jwcrypto~=1.6.4
 pyjwt~=2.15.1
 requests~=2.32.5
